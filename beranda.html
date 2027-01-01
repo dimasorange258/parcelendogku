@@ -37,8 +37,12 @@
       background-color: #e8e4dc;
       color: #1c1917;
       overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 100%;
+      height: auto;
+      touch-action: pan-y;
       -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: none;
     }
 
     /* Frame Mobile-Only (maksimal 430px, berpusat di layar desktop) */
@@ -51,6 +55,7 @@
       position: relative;
       box-shadow: 0 0 40px rgba(28, 25, 23, 0.12);
       overflow-x: hidden;
+      overflow-y: visible;
     }
 
     /* Sembunyikan scrollbar horizontal pada filter kategori */
@@ -978,11 +983,13 @@
     function openCart() {
       cartDrawer.classList.remove('translate-y-full');
       cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeCart() {
       cartDrawer.classList.add('translate-y-full');
       cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
     }
 
     document.getElementById('open-cart-btn').addEventListener('click', openCart);
