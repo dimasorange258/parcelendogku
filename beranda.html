@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>parcel endogku — Hampers & Parcel Telur Spesial</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Plus Jakarta Sans untuk nuansa bulat, hangat, dan bersih -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#faf8f5',
+            charcoal: '#1c1917',
+            yolk: '#facc15',
+            'yolk-soft': '#fef08a',
+            sand: '#f1ede4',
+            'sand-dark': '#e5dfd3',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Nunito"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #e8e4dc;
+      color: #1c1917;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    /* Frame Mobile-Only (maksimal 430px, berpusat di layar desktop) */
+    .mobile-app-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: #faf8f5;
+      position: relative;
+      box-shadow: 0 0 40px rgba(28, 25, 23, 0.12);
+      overflow-x: hidden;
+    }
+
+    /* Sembunyikan scrollbar horizontal pada filter kategori */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animasi Mengambang Lembut pada Telur */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .egg-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    /* Animasi Goyangan (Wobble) saat Telur Diketuk */
+    @keyframes wobble {
+      0% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-10deg) scale(1.04); }
+      30% { transform: rotate(9deg) scale(0.98); }
+      45% { transform: rotate(-7deg) scale(1.02); }
+      60% { transform: rotate(5deg) scale(1); }
+      75% { transform: rotate(-3deg) scale(1); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .animate-wobble {
+      animation: wobble 0.55s ease-in-out;
+    }
+
+    /* Animasi Pecah Terbuka */
+    .shell-top-cracked {
+      transform: translateY(-75px) translateX(-25px) rotate(-28deg);
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.15s;
+    }
+    .shell-bottom-cracked {
+      transform: translateY(65px) translateX(20px) rotate(18deg);
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.15s;
+    }
+    .yolk-pop {
+      transform: scale(1.35) translateY(-15px);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Animasi Confetti / Percikan Kuning Telur */
+    @keyframes particleBurst {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      animation: particleBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Transisi Halus Halaman */
+    .fade-in-up {
+      animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scrollbar Minimalis */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #faf8f5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d6cfc2;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-yolk selection:text-charcoal">
+
+  <div class="mobile-app-frame flex flex-col">
+
+  <!-- ==========================================
+       1. HALAMAN BERANDA (LANDING - PECAHKAN TELUR)
+       ========================================== -->
+  <section id="landing-screen" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 flex flex-col items-center justify-between bg-cream px-5 py-8 transition-all duration-700 ease-in-out shadow-2xl">
+    <!-- Logo SVG parcel endogku -->
+    <div class="flex flex-col items-center text-center">
+      <svg width="210" height="78" viewBox="0 0 210 78" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-charcoal">
+        <text x="105" y="34" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="600" font-size="34" letter-spacing="-0.5" fill="currentColor">parcel</text>
+        <text x="58" y="69" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="600" font-size="34" letter-spacing="-0.5" fill="currentColor">end</text>
+        <!-- Ikon huruf 'o' berbentuk telur berpita -->
+        <g transform="translate(92, 36)">
+          <!-- Pita kecil -->
+          <path d="M13 8C10 2 5 3 6.5 7C7.5 9.5 13 8 13 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M13 8C16 2 21 3 19.5 7C18.5 9.5 13 8 13 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M13 8C10 10 7.5 9.5 6.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M13 8C16 10 18.5 9.5 19.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Badan telur -->
+          <path d="M13 9C6.5 9 2 18.5 2 24.5C2 30.8 6.8 34.5 13 34.5C19.2 34.5 24 30.8 24 24.5C24 18.5 19.5 9 13 9Z" fill="#faf8f5" stroke="currentColor" stroke-width="2.6"/>
+          <!-- Kilau telur -->
+          <path d="M17.5 24C18 27 16.5 29.8 14 30.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <text x="150" y="69" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="600" font-size="34" letter-spacing="-0.5" fill="currentColor">gku</text>
+      </svg>
+      <p class="mt-2 text-xs font-medium uppercase tracking-[0.25em] text-stone-500">Hampers &amp; Parcel Telur Spesial</p>
+    </div>
+
+    <!-- Area Interaktif Telur Raksasa -->
+    <div class="relative flex flex-col items-center justify-center my-auto">
+      <!-- Kontainer partikel confetti/kuning telur -->
+      <div id="particle-container" class="pointer-events-none absolute inset-0 flex items-center justify-center"></div>
+
+      <!-- Tombol Telur Interaktif -->
+      <button
+        id="egg-button"
+        type="button"
+        aria-label="Pecahkan telur untuk mulai pembelian"
+        class="egg-float group relative cursor-pointer select-none focus:outline-none touch-manipulation p-2"
+      >
+        <svg id="egg-svg" width="180" height="220" viewBox="0 0 230 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="block drop-shadow-xl transition-transform duration-200 group-hover:scale-105">
+          <!-- Bayangan bawah telur -->
+          <ellipse cx="115" cy="264" rx="68" ry="11" fill="#d6cfc2" opacity="0.9" />
+
+          <!-- Kuning Telur Lucu (tersembunyi di dalam, muncul saat pecah) -->
+          <g id="inner-yolk" class="opacity-0 transition-opacity duration-300">
+            <circle cx="115" cy="175" r="46" fill="#facc15" stroke="#1c1917" stroke-width="4.5" />
+            <circle cx="98" cy="158" r="8" fill="#fef08a" opacity="0.9" />
+            <!-- Wajah lucu kuning telur -->
+            <circle cx="101" cy="176" r="4.5" fill="#1c1917" />
+            <circle cx="129" cy="176" r="4.5" fill="#1c1917" />
+            <path d="M108 186C111 190 119 190 122 186" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round" />
+            <ellipse cx="91" cy="183" rx="6.5" ry="3.8" fill="#f472b6" opacity="0.65" />
+            <ellipse cx="139" cy="183" rx="6.5" ry="3.8" fill="#f472b6" opacity="0.65" />
+          </g>
+
+          <!-- Cangkang Bawah -->
+          <g id="shell-bottom">
+            <path
+              d="M35 162C35 218 70 254 115 254C160 254 195 218 195 162L171 174L147 154L115 178L84 155L61 174L35 162Z"
+              fill="#fff3e0"
+              stroke="#1c1917"
+              stroke-width="5"
+              stroke-linejoin="round"
+            />
+            <!-- Aksen kilau lembut -->
+            <path d="M168 188C166 212 150 232 128 238" stroke="#fde68a" stroke-width="6" stroke-linecap="round" />
+            <!-- Pipi Merah Muda & Mata Imut saat belum pecah -->
+            <g id="egg-face">
+              <circle cx="92" cy="195" r="5.5" fill="#1c1917" />
+              <circle cx="138" cy="195" r="5.5" fill="#1c1917" />
+              <circle cx="94" cy="193" r="2" fill="#ffffff" />
+              <circle cx="140" cy="193" r="2" fill="#ffffff" />
+              <path d="M107 205C111 210 119 210 123 205" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round" />
+              <ellipse cx="77" cy="204" rx="9" ry="5" fill="#f472b6" opacity="0.55" />
+              <ellipse cx="153" cy="204" rx="9" ry="5" fill="#f472b6" opacity="0.55" />
+            </g>
+          </g>
+
+          <!-- Cangkang Atas (termasuk Pita Parcel Kuning/Emas) -->
+          <g id="shell-top">
+            <!-- Pita Parcel Lucu di Atas Telur -->
+            <g transform="translate(115, 42)">
+              <path d="M0 10C-18 -20 -52 -16 -46 6C-42 22 -14 18 0 10Z" fill="#facc15" stroke="#1c1917" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M0 10C18 -20 52 -16 46 6C42 22 14 18 0 10Z" fill="#facc15" stroke="#1c1917" stroke-width="4.5" stroke-linejoin="round" />
+              <!-- Ekor pita -->
+              <path d="M-4 14C-16 26 -24 38 -36 42" stroke="#1c1917" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M4 14C16 26 24 38 36 42" stroke="#1c1917" stroke-width="4.5" stroke-linecap="round" />
+              <!-- Simpul tengah -->
+              <circle cx="0" cy="10" r="8.5" fill="#eab308" stroke="#1c1917" stroke-width="4.5" />
+            </g>
+
+            <!-- Badan Cangkang Atas -->
+            <path
+              d="M35 162C35 104 71 52 115 52C159 52 195 104 195 162L171 174L147 154L115 178L84 155L61 174L35 162Z"
+              fill="#fff3e0"
+              stroke="#1c1917"
+              stroke-width="5"
+              stroke-linejoin="round"
+            />
+            <!-- Aksen kilau atas -->
+            <path d="M142 84C158 98 168 122 170 144" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8" />
+          </g>
+
+          <!-- Garis Retakan Bertahap (Ketukan 1 & 2) -->
+          <g id="crack-stage-1" class="opacity-0 transition-opacity duration-200">
+            <path d="M115 178L104 145L120 124" stroke="#1c1917" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g id="crack-stage-2" class="opacity-0 transition-opacity duration-200">
+            <path d="M84 155L74 128L92 108" stroke="#1c1917" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M147 154L158 130L142 108" stroke="#1c1917" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M115 178L115 215L128 228" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </button>
+
+      <!-- Keterangan & Indikator Ketukan -->
+      <div class="mt-4 flex flex-col items-center text-center">
+        <p id="egg-hint" class="font-display text-lg font-bold text-charcoal">
+          Pecahkan telur untuk mulai pembelian
+        </p>
+        <p id="egg-subhint" class="mt-1.5 text-xs text-stone-500">
+          Ketuk telurnya 3 kali untuk membuka katalog hampers kami ✨
+        </p>
+        <!-- Titik progres retakan -->
+        <div class="mt-4 flex items-center gap-2.5" aria-hidden="true">
+          <span id="dot-1" class="h-2.5 w-2.5 rounded-full bg-sand-dark transition-all duration-300"></span>
+          <span id="dot-2" class="h-2.5 w-2.5 rounded-full bg-sand-dark transition-all duration-300"></span>
+          <span id="dot-3" class="h-2.5 w-2.5 rounded-full bg-sand-dark transition-all duration-300"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer kecil & tombol lewati -->
+    <div class="flex flex-col items-center gap-2">
+      <button
+        id="skip-btn"
+        type="button"
+        class="rounded-full px-4 py-1.5 text-xs font-medium text-stone-500 underline underline-offset-4 transition hover:text-charcoal"
+      >
+        Langsung lihat katalog &rarr;
+      </button>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       2. HALAMAN TOKO & KATALOG HAMPERS
+       ========================================== -->
+  <div id="shop-screen" class="hidden min-h-[100dvh] flex-col">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 border-b border-sand-dark/80 bg-cream/95 backdrop-blur-md">
+      <div class="flex items-center justify-between px-4 py-3">
+        <!-- Logo -->
+        <a href="#" id="brand-logo" class="flex items-center gap-2 focus:outline-none">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-yolk-soft/80 border border-charcoal/15">
+            <svg width="20" height="24" viewBox="0 0 26 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 6C10 1 6 2 7.5 5.5C8.5 7.5 13 6 13 6Z" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 6C16 1 20 2 18.5 5.5C17.5 7.5 13 6 13 6Z" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 7C6.8 7 2.5 16 2.5 21.8C2.5 27.6 7 30.5 13 30.5C19 30.5 23.5 27.6 23.5 21.8C23.5 16 19.2 7 13 7Z" fill="#fffdf9" stroke="#1c1917" stroke-width="2.2"/>
+              <path d="M17.2 21C17.6 23.8 16.2 26.2 13.8 27" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display text-base font-extrabold tracking-tight text-charcoal">parcel endogku</span>
+            <span class="block text-[10px] text-stone-500">Hampers &amp; Parcel Telur</span>
+          </div>
+        </a>
+
+        <!-- Aksi Kanan: Mainkan Ulang Telur & Keranjang -->
+        <div class="flex items-center gap-2">
+          <button
+            id="replay-egg-btn"
+            type="button"
+            aria-label="Pecahkan telur lagi"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-sand-dark bg-white text-sm text-stone-600 transition active:scale-95"
+          >
+            🥚
+          </button>
+
+          <button
+            id="open-cart-btn"
+            type="button"
+            class="relative inline-flex items-center gap-1.5 rounded-full bg-charcoal px-3.5 py-2 text-xs font-semibold text-cream shadow-sm transition active:scale-95"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="cart-badge" class="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-yolk px-1 text-[10px] font-bold text-charcoal">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="w-full flex-1 px-3.5 py-5">
+      <!-- Banner Sambutan Hangat (Compact Mobile) -->
+      <div class="fade-in-up mb-5 rounded-2xl border border-sand-dark bg-sand/70 p-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex-1">
+            <span class="inline-flex items-center gap-1 rounded-full bg-yolk-soft px-2.5 py-0.5 text-[10px] font-bold text-charcoal">
+              🎉 Telur berhasil dipecahkan!
+            </span>
+            <h1 class="mt-2 font-display text-lg font-extrabold leading-snug text-charcoal">
+              Hadiah hangat dari telur pilihan.
+            </h1>
+            <p class="mt-1 text-[11px] leading-relaxed text-stone-600">
+              Dikemas estetik &amp; siap kirim untuk momen spesialmu.
+            </p>
+          </div>
+          <!-- Ilustrasi Mini Keranjang Hampers -->
+          <div class="shrink-0 rounded-xl bg-white p-2 shadow-sm border border-sand-dark">
+            <svg width="56" height="46" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="42" width="74" height="38" rx="8" fill="#fef08a" stroke="#1c1917" stroke-width="3"/>
+              <path d="M12 42H98" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="38" cy="36" rx="12" ry="15" fill="#fffdf9" stroke="#1c1917" stroke-width="2.5"/>
+              <ellipse cx="55" cy="30" rx="13" ry="16" fill="#fffdf9" stroke="#1c1917" stroke-width="2.5"/>
+              <ellipse cx="72" cy="36" rx="12" ry="15" fill="#fffdf9" stroke="#1c1917" stroke-width="2.5"/>
+              <rect x="49" y="42" width="12" height="38" fill="#facc15" stroke="#1c1917" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Kategori (Horizontal Scroll Ramah Sentuhan) -->
+      <div class="mb-4">
+        <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1" id="category-filters">
+          <button data-category="Semua" class="cat-btn shrink-0 rounded-full bg-charcoal px-3.5 py-2 text-xs font-semibold text-cream transition active:scale-95">
+            Semua
+          </button>
+          <button data-category="Hampers Telur" class="cat-btn shrink-0 rounded-full border border-sand-dark bg-white px-3.5 py-2 text-xs font-semibold text-stone-600 transition active:scale-95">
+            Hampers Telur
+          </button>
+          <button data-category="Parcel Spesial" class="cat-btn shrink-0 rounded-full border border-sand-dark bg-white px-3.5 py-2 text-xs font-semibold text-stone-600 transition active:scale-95">
+            Parcel Spesial
+          </button>
+          <button data-category="Add-on" class="cat-btn shrink-0 rounded-full border border-sand-dark bg-white px-3.5 py-2 text-xs font-semibold text-stone-600 transition active:scale-95">
+            Add-on
+          </button>
+        </div>
+        <p class="mt-2 text-[11px] font-medium text-stone-500" id="product-count">Menampilkan 6 produk</p>
+      </div>
+
+      <!-- Grid Produk Katalog (2 Kolom Rapat Mobile-Only) -->
+      <div id="product-grid" class="grid grid-cols-2 gap-3">
+        <!-- Kartu produk dirender melalui JavaScript -->
+      </div>
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="mt-8 border-t border-sand-dark bg-sand/40 py-6 text-center">
+      <p class="font-display text-sm font-bold text-charcoal">parcel endogku</p>
+      <p class="mt-1 text-[11px] text-stone-500">Hampers &amp; Parcel Telur Premium 🥚✨</p>
+    </footer>
+  </div>
+
+  <!-- ==========================================
+       3. BOTTOM SHEET KERANJANG & CHECKOUT WA
+       ========================================== -->
+  <!-- Overlay gelap -->
+  <div id="cart-overlay" class="pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 bg-charcoal/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-300"></div>
+
+  <!-- Panel Bottom Sheet (seukuran frame HP) -->
+  <aside
+    id="cart-drawer"
+    class="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 flex max-h-[88dvh] w-full max-w-[430px] translate-y-full flex-col rounded-t-3xl bg-cream shadow-2xl transition-transform duration-300 ease-out"
+    aria-label="Keranjang Belanja"
+  >
+    <!-- Handle bar -->
+    <div class="flex justify-center pt-2.5 pb-1">
+      <div class="h-1.5 w-10 rounded-full bg-sand-dark"></div>
+    </div>
+
+    <!-- Header Drawer -->
+    <div class="flex items-center justify-between border-b border-sand-dark px-4 py-3">
+      <div class="flex items-center gap-2">
+        <span class="text-base">🧺</span>
+        <h2 class="font-display text-base font-extrabold text-charcoal">Keranjang Belanja</h2>
+      </div>
+      <button
+        id="close-cart-btn"
+        type="button"
+        aria-label="Tutup keranjang"
+        class="rounded-full p-1.5 text-stone-500 transition active:bg-sand active:text-charcoal"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Daftar Item Keranjang -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-4 py-3">
+      <!-- Dirender via JS -->
+    </div>
+
+    <!-- Total & Form Checkout WhatsApp -->
+    <div class="border-t border-sand-dark bg-white px-4 py-3.5">
+      <div class="mb-3 flex items-center justify-between">
+        <span class="text-xs font-medium text-stone-600">Total Pesanan</span>
+        <span id="cart-total" class="font-display text-lg font-extrabold text-charcoal">Rp0</span>
+      </div>
+
+      <form id="checkout-form" class="space-y-2">
+        <input
+          type="text"
+          id="buyer-name"
+          placeholder="Nama Pembeli (Opsional)"
+          class="w-full rounded-xl border border-sand-dark bg-cream/60 px-3 py-2 text-xs text-charcoal placeholder:text-stone-400 focus:border-charcoal focus:outline-none focus:ring-1 focus:ring-charcoal"
+        />
+        <textarea
+          id="buyer-address"
+          rows="2"
+          placeholder="Alamat / Kecamatan Pengiriman (Opsional)"
+          class="w-full resize-none rounded-xl border border-sand-dark bg-cream/60 px-3 py-2 text-xs text-charcoal placeholder:text-stone-400 focus:border-charcoal focus:outline-none focus:ring-1 focus:ring-charcoal"
+        ></textarea>
+        <input
+          type="text"
+          id="buyer-note"
+          placeholder="Catatan / Kartu Ucapan (Opsional)"
+          class="w-full rounded-xl border border-sand-dark bg-cream/60 px-3 py-2 text-xs text-charcoal placeholder:text-stone-400 focus:border-charcoal focus:outline-none focus:ring-1 focus:ring-charcoal"
+        />
+
+        <button
+          type="submit"
+          class="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-charcoal px-4 py-3 text-xs font-bold text-cream shadow-sm transition active:scale-[0.98]"
+        >
+          <span>Pesan via WhatsApp</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Toast Notifikasi (Pengganti alert) -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 translate-y-10 whitespace-nowrap rounded-full bg-charcoal px-4 py-2 text-xs font-semibold text-cream opacity-0 shadow-lg transition-all duration-300"
+  >
+    Item ditambahkan ke keranjang!
+  </div>
+
+  </div> <!-- /mobile-app-frame -->
+
+  <!-- ==========================================
+       4. LOGIKA JAVASCRIPT
+       ========================================== -->
+  <script>
+    // Konfigurasi nomor WhatsApp tujuan (format internasional tanpa tanda +)
+    const WHATSAPP_NUMBER = "6285165011626";
+
+    // Data Produk Hampers & Parcel Telur
+    const PRODUCTS = [
+      {
+        id: 'hampers-telur-asin',
+        name: 'Hampers Telur Asin Premium',
+        category: 'Hampers Telur',
+        price: 85000,
+        badge: 'Terlaris',
+        description: 'Isi 10 butir telur asin brebes pilihan yang masir & berminyak, lengkap dengan box pita minimalis.',
+        bgColor: 'bg-[#fef9c3]',
+        svg: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="25" y="68" width="130" height="54" rx="12" fill="#fffdf9" stroke="#1c1917" stroke-width="3.5"/>
+            <ellipse cx="62" cy="60" rx="22" ry="27" fill="#e0f2fe" stroke="#1c1917" stroke-width="3"/>
+            <ellipse cx="90" cy="54" rx="23" ry="28" fill="#bae6fd" stroke="#1c1917" stroke-width="3"/>
+            <ellipse cx="118" cy="60" rx="22" ry="27" fill="#e0f2fe" stroke="#1c1917" stroke-width="3"/>
+            <path d="M25 84H155" stroke="#1c1917" stroke-width="3"/>
+            <rect x="82" y="68" width="16" height="54" fill="#facc15" stroke="#1c1917" stroke-width="3"/>
+            <path d="M90 68C78 52 62 56 68 68C72 74 90 68 90 68Z" fill="#facc15" stroke="#1c1917" stroke-width="2.5"/>
+            <path d="M90 68C102 52 118 56 112 68C108 74 90 68 90 68Z" fill="#facc15" stroke="#1c1917" stroke-width="2.5"/>
+          </svg>
+        `,
+      },
+      {
+        id: 'parcel-telur-kampung',
+        name: 'Parcel Telur Kampung Organik',
+        category: 'Parcel Spesial',
+        price: 115000,
+        badge: 'Favorit Keluarga',
+        description: 'Isi 15 butir telur ayam kampung segar bebas hormon dalam keranjang rotan estetik bertutup kain.',
+        bgColor: 'bg-[#f1ede4]',
+        svg: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <path d="M35 66H145L133 118H47L35 66Z" fill="#d6b98c" stroke="#1c1917" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M55 66C55 24 125 24 125 66" stroke="#1c1917" stroke-width="4" fill="none"/>
+            <ellipse cx="68" cy="60" rx="18" ry="22" fill="#f8efe0" stroke="#1c1917" stroke-width="3"/>
+            <ellipse cx="90" cy="52" rx="19" ry="23" fill="#fffdf9" stroke="#1c1917" stroke-width="3"/>
+            <ellipse cx="112" cy="60" rx="18" ry="22" fill="#f3e5d0" stroke="#1c1917" stroke-width="3"/>
+            <path d="M40 82H140M44 98H136" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `,
+      },
+      {
+        id: 'box-telur-omega',
+        name: 'Box Telur Omega Mix',
+        category: 'Hampers Telur',
+        price: 98000,
+        badge: 'Sehat',
+        description: 'Kombinasi 12 butir telur omega-3 kuning oranye pekat & telur kampung pilihan dalam hardbox eksklusif.',
+        bgColor: 'bg-[#ffedd5]',
+        svg: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="30" y="54" width="120" height="68" rx="10" fill="#fffdf9" stroke="#1c1917" stroke-width="3.5"/>
+            <ellipse cx="64" cy="88" rx="18" ry="22" fill="#fed7aa" stroke="#1c1917" stroke-width="3"/>
+            <ellipse cx="90" cy="88" rx="18" ry="22" fill="#facc15" stroke="#1c1917" stroke-width="3"/>
+            <ellipse cx="116" cy="88" rx="18" ry="22" fill="#fed7aa" stroke="#1c1917" stroke-width="3"/>
+            <circle cx="90" cy="88" r="8" fill="#fef08a"/>
+            <path d="M30 40H150V56H30V40Z" fill="#facc15" stroke="#1c1917" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+        `,
+      },
+      {
+        id: 'hampers-momen-spesial',
+        name: 'Hampers Lebaran & Momen Spesial',
+        category: 'Parcel Spesial',
+        price: 165000,
+        badge: 'Edisi Spesial',
+        description: 'Paket komplit telur asin premium, telur kampung organik, selai srikaya homemade, dan pita emas.',
+        bgColor: 'bg-[#fef3c7]',
+        svg: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="28" y="60" width="124" height="62" rx="10" fill="#fffdf9" stroke="#1c1917" stroke-width="3.5"/>
+            <path d="M22 46H158V64H22V46Z" fill="#facc15" stroke="#1c1917" stroke-width="3.5"/>
+            <rect x="82" y="46" width="16" height="76" fill="#fde047" stroke="#1c1917" stroke-width="3"/>
+            <path d="M90 46C74 22 48 26 56 44C62 56 90 46 90 46Z" fill="#facc15" stroke="#1c1917" stroke-width="3"/>
+            <path d="M90 46C106 22 132 26 124 44C118 56 90 46 90 46Z" fill="#facc15" stroke="#1c1917" stroke-width="3"/>
+            <circle cx="90" cy="46" r="6" fill="#fffdf9" stroke="#1c1917" stroke-width="2.5"/>
+          </svg>
+        `,
+      },
+      {
+        id: 'mini-gift-egg',
+        name: 'Mini Gift Egg (Isi 4)',
+        category: 'Hampers Telur',
+        price: 45000,
+        badge: 'Praktis',
+        description: 'Cocok untuk oleh-oleh ringan, bingkisan teman kantor, atau kado manis yang simpel & berkesan.',
+        bgColor: 'bg-[#ecfccb]',
+        svg: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="46" y="48" width="88" height="70" rx="12" fill="#fffdf9" stroke="#1c1917" stroke-width="3.5"/>
+            <ellipse cx="90" cy="83" rx="22" ry="27" fill="#fef08a" stroke="#1c1917" stroke-width="3"/>
+            <circle cx="82" cy="81" r="2.8" fill="#1c1917"/>
+            <circle cx="98" cy="81" r="2.8" fill="#1c1917"/>
+            <path d="M85 89C88 92 92 92 95 89" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M72 48C78 28 102 28 108 48" stroke="#1c1917" stroke-width="3.5" fill="none"/>
+          </svg>
+        `,
+      },
+      {
+        id: 'addon-kartu-ucapan',
+        name: 'Kartu Ucapan & Pita Custom',
+        category: 'Add-on',
+        price: 12000,
+        badge: 'Pelengkap',
+        description: 'Tambahkan kartu ucapan minimalis bertulis tangan + pita satin warna pilihan agar parcel makin personal.',
+        bgColor: 'bg-[#f5f5f4]',
+        svg: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="34" y="38" width="112" height="72" rx="10" fill="#fffdf9" stroke="#1c1917" stroke-width="3.5"/>
+            <path d="M38 44L90 82L142 44" stroke="#1c1917" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            <circle cx="90" cy="74" r="14" fill="#facc15" stroke="#1c1917" stroke-width="3"/>
+            <path d="M84 74L88 78L96 70" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `,
+      },
+    ];
+
+    // State Aplikasi
+    let crackCount = 0;
+    const MAX_CRACKS = 3;
+    let isCracked = false;
+    let currentCategory = 'Semua';
+    let cart = [];
+
+    // Format Rupiah
+    function formatRupiah(amount) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+      }).format(amount);
+    }
+
+    // Efek Suara Ringan via Web Audio API (tanpa file eksternal)
+    function playCrackSound(isFinal = false) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (!isFinal) {
+          // Suara ketukan/retakan ringan
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520 + crackCount * 110, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.09);
+          osc.start(ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.1);
+        } else {
+          // Suara pop ceria saat telur pecah terbuka
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.22, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+          osc.start(ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.26);
+        }
+      } catch (err) {
+        // Abaikan jika browser membatasi AudioContext
+      }
+    }
+
+    // Efek Partikel Confetti / Percikan Kuning Telur
+    function spawnParticles() {
+      const container = document.getElementById('particle-container');
+      const colors = ['#facc15', '#fde047', '#fb923c', '#1c1917', '#fffdf9'];
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement('span');
+        p.className = 'particle rounded-full';
+        const size = Math.random() * 10 + 6;
+        const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.4;
+        const distance = 90 + Math.random() * 110;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 30;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.border = '1.5px solid #1c1917';
+        p.style.setProperty('--tx', `${tx}px`);
+        p.style.setProperty('--ty', `${ty}px`);
+        p.style.setProperty('--rot', `${Math.random() * 360}deg`);
+        container.appendChild(p);
+        setTimeout(() => p.remove(), 950);
+      }
+    }
+
+    // Transisi ke Halaman Toko
+    function openShopScreen() {
+      const landing = document.getElementById('landing-screen');
+      const shop = document.getElementById('shop-screen');
+      landing.classList.add('opacity-0', 'pointer-events-none', '-translate-y-6');
+      setTimeout(() => {
+        landing.classList.add('hidden');
+        shop.classList.remove('hidden');
+        shop.classList.add('flex');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 450);
+    }
+
+    // Reset Telur untuk Dimainkan Ulang
+    function resetEggScreen() {
+      crackCount = 0;
+      isCracked = false;
+      const landing = document.getElementById('landing-screen');
+      const shop = document.getElementById('shop-screen');
+      const eggBtn = document.getElementById('egg-button');
+      document.getElementById('shell-top').classList.remove('shell-top-cracked');
+      document.getElementById('shell-bottom').classList.remove('shell-bottom-cracked');
+      document.getElementById('inner-yolk').classList.add('opacity-0');
+      document.getElementById('inner-yolk').classList.remove('yolk-pop');
+      document.getElementById('crack-stage-1').classList.add('opacity-0');
+      document.getElementById('crack-stage-2').classList.add('opacity-0');
+      document.getElementById('egg-hint').textContent = 'Pecahkan telur untuk mulai pembelian';
+      document.getElementById('egg-subhint').textContent = 'Ketuk telurnya 3 kali untuk membuka katalog hampers kami ✨';
+      [1, 2, 3].forEach((n) => {
+        const dot = document.getElementById(`dot-${n}`);
+        dot.classList.remove('bg-yolk', 'scale-125', 'border', 'border-charcoal');
+        dot.classList.add('bg-sand-dark');
+      });
+      eggBtn.classList.add('egg-float');
+      shop.classList.add('hidden');
+      shop.classList.remove('flex');
+      landing.classList.remove('hidden', 'opacity-0', 'pointer-events-none', '-translate-y-6');
+    }
+
+    // Event Klik Telur Interaktif
+    const eggButton = document.getElementById('egg-button');
+    eggButton.addEventListener('click', () => {
+      if (isCracked) return;
+      crackCount += 1;
+
+      // Trigger wobble animation
+      eggButton.classList.remove('egg-float', 'animate-wobble');
+      void eggButton.offsetWidth; // reflow
+      eggButton.classList.add('animate-wobble');
+
+      // Update indikator titik
+      const dot = document.getElementById(`dot-${crackCount}`);
+      if (dot) {
+        dot.classList.remove('bg-sand-dark');
+        dot.classList.add('bg-yolk', 'scale-125', 'border', 'border-charcoal');
+      }
+
+      if (crackCount === 1) {
+        playCrackSound(false);
+        document.getElementById('crack-stage-1').classList.remove('opacity-0');
+        document.getElementById('egg-subhint').textContent = 'Krek! Sedikit lagi, ketuk 2 kali lagi 🥚';
+      } else if (crackCount === 2) {
+        playCrackSound(false);
+        document.getElementById('crack-stage-2').classList.remove('opacity-0');
+        document.getElementById('egg-subhint').textContent = 'Hampir pecah! Sekali ketuk lagi ✨';
+      } else if (crackCount >= MAX_CRACKS) {
+        isCracked = true;
+        playCrackSound(true);
+        document.getElementById('crack-stage-1').classList.add('opacity-0');
+        document.getElementById('crack-stage-2').classList.add('opacity-0');
+        document.getElementById('shell-top').classList.add('shell-top-cracked');
+        document.getElementById('shell-bottom').classList.add('shell-bottom-cracked');
+        const yolk = document.getElementById('inner-yolk');
+        yolk.classList.remove('opacity-0');
+        yolk.classList.add('yolk-pop');
+        document.getElementById('egg-hint').textContent = 'Yeay! Selamat datang di parcel endogku 🎉';
+        document.getElementById('egg-subhint').textContent = 'Membuka katalog hampers...';
+        spawnParticles();
+        setTimeout(openShopScreen, 950);
+      }
+    });
+
+    document.getElementById('skip-btn').addEventListener('click', openShopScreen);
+    document.getElementById('replay-egg-btn').addEventListener('click', resetEggScreen);
+
+    // Render Produk Katalog (2 Kolom Mobile-Only)
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered =
+        currentCategory === 'Semua'
+          ? PRODUCTS
+          : PRODUCTS.filter((p) => p.category === currentCategory);
+
+      document.getElementById('product-count').textContent = `Menampilkan ${filtered.length} produk`;
+
+      grid.innerHTML = filtered
+        .map(
+          (product) => `
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-sand-dark bg-white shadow-[0_2px_8px_rgba(28,25,23,0.04)]">
+            <div class="relative flex min-h-[124px] items-center justify-center ${product.bgColor} p-2">
+              <span class="absolute left-2 top-2 z-10 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-bold text-charcoal shadow-sm">
+                ${product.badge}
+              </span>
+              <div class="flex items-center justify-center w-full h-[108px]">
+                ${product.svg.replace('<svg ', '<svg width="136" height="106" ')}
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col p-2.5">
+              <span class="text-[9px] font-semibold uppercase tracking-wider text-stone-400">${product.category}</span>
+              <h3 class="mt-0.5 font-display text-xs font-extrabold leading-snug text-charcoal line-clamp-2">${product.name}</h3>
+              <p class="mt-1 flex-1 text-[10px] leading-relaxed text-stone-500 line-clamp-2">${product.description}</p>
+              <div class="mt-2.5 pt-2 border-t border-sand">
+                <div class="mb-2 flex items-center justify-between">
+                  <span class="font-display text-sm font-extrabold text-charcoal">${formatRupiah(product.price)}</span>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <button
+                    type="button"
+                    onclick="buyDirect('${product.id}')"
+                    class="w-full rounded-full border border-charcoal bg-yolk-soft/80 px-2 py-2 text-[11px] font-bold text-charcoal transition active:bg-yolk active:scale-95"
+                  >
+                    Beli Langsung
+                  </button>
+                  <button
+                    type="button"
+                    onclick="addToCart('${product.id}')"
+                    class="w-full rounded-full bg-charcoal px-2 py-2 text-[11px] font-bold text-cream transition active:bg-stone-800 active:scale-95"
+                  >
+                    + Keranjang
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // Fungsi Beli Langsung satu produk ke WhatsApp
+    function buyDirect(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const message =
+        `Halo *parcel endogku*! 🥚✨\n` +
+        `Saya mau beli merek ini / pesan cepat produk berikut:\n\n` +
+        `*Rincian Pesanan:*\n` +
+        `1. ${product.name} x1 — ${formatRupiah(product.price)}\n\n` +
+        `*Total:* *${formatRupiah(product.price)}*\n\n` +
+        `Mohon info ketersediaan & cara pembayarannya ya. Terima kasih! 🙏`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Event Filter Kategori
+    document.getElementById('category-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      currentCategory = btn.dataset.category;
+      document.querySelectorAll('.cat-btn').forEach((b) => {
+        b.className =
+          'cat-btn shrink-0 rounded-full border border-sand-dark bg-white px-3.5 py-2 text-xs font-semibold text-stone-600 transition active:scale-95';
+      });
+      btn.className =
+        'cat-btn shrink-0 rounded-full bg-charcoal px-3.5 py-2 text-xs font-semibold text-cream transition active:scale-95';
+      renderProducts();
+    });
+
+    // Toast Notifikasi
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-10');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-10');
+      }, 2200);
+    }
+
+    // Logika Keranjang Belanja
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+      showToast(`${product.name} ditambahkan`);
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      renderCart();
+    }
+
+    function removeItem(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const badge = document.getElementById('cart-badge');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = formatRupiah(totalPrice);
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="flex h-full flex-col items-center justify-center py-12 text-center">
+            <span class="text-5xl mb-3">🥚</span>
+            <p class="font-display text-base font-bold text-charcoal">Keranjang masih kosong</p>
+            <p class="mt-1 text-xs text-stone-500">Pilih hampers telur favoritmu dulu ya!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-sand-dark bg-white p-3.5">
+            <div class="min-w-0 flex-1">
+              <h4 class="truncate font-display text-sm font-bold text-charcoal">${item.name}</h4>
+              <p class="mt-0.5 text-xs font-semibold text-stone-500">${formatRupiah(item.price)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="updateQty('${item.id}', -1)"
+                class="flex h-7 w-7 items-center justify-center rounded-full border border-sand-dark bg-cream text-sm font-bold text-charcoal hover:bg-sand"
+              >-</button>
+              <span class="w-5 text-center text-sm font-bold">${item.qty}</span>
+              <button
+                type="button"
+                onclick="updateQty('${item.id}', 1)"
+                class="flex h-7 w-7 items-center justify-center rounded-full border border-sand-dark bg-cream text-sm font-bold text-charcoal hover:bg-sand"
+              >+</button>
+              <button
+                type="button"
+                onclick="removeItem('${item.id}')"
+                aria-label="Hapus item"
+                class="ml-1 rounded-full p-1 text-stone-400 hover:bg-red-50 hover:text-red-500"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Buka / Tutup Bottom Sheet Keranjang
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+
+    function openCart() {
+      cartDrawer.classList.remove('translate-y-full');
+      cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.add('translate-y-full');
+      cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // Submit Checkout via WhatsApp
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast('Keranjang masih kosong, tambahkan produk dulu ya!');
+        return;
+      }
+
+      const name = document.getElementById('buyer-name').value.trim() || '-';
+      const address = document.getElementById('buyer-address').value.trim() || '-';
+      const note = document.getElementById('buyer-note').value.trim() || '-';
+
+      const itemsList = cart
+        .map(
+          (item, index) =>
+            `${index + 1}. ${item.name} x${item.qty} — ${formatRupiah(item.price * item.qty)}`
+        )
+        .join('\n');
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const message =
+        `Halo *parcel endogku*! 🥚✨\n` +
+        `Saya mau beli merek ini / pesan hampers berikut:\n\n` +
+        `*Rincian Pesanan:*\n` +
+        `${itemsList}\n\n` +
+        `*Total:* *${formatRupiah(total)}*\n\n` +
+        `*Data Penerima:*\n` +
+        `• Nama: ${name}\n` +
+        `• Alamat: ${address}\n` +
+        `• Catatan: ${note}\n\n` +
+        `Mohon info ketersediaan & cara pembayarannya ya. Terima kasih! 🙏`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Inisialisasi awal
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
